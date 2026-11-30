@@ -482,7 +482,8 @@
     const style = E.STYLE_NAMES[u.style] || '?';
     const statCells = E.STAT_KEYS.map(([k, l]) => `<div class="stat"><span>${l}</span><b>${fi(u.stats[k])}</b></div>`).join('');
     const apt = (v) => esc(E.APT[v] || '?');
-    const races = u.races.map((r) => `<tr><td>${esc(shortLabel(r.session))} · R${r.rnd}</td><td>${r.distance ? `${fi(r.distance)} m` : '–'}</td><td>${posBadge(r.finish)}</td><td class="n">${r.popularity}</td><td>${esc(r.mood)}</td><td class="n">${fi(r.raw)}</td><td class="n">${fi(r.final)}</td><td class="n">${r.white}/${r.gold}/${r.unique}</td><td class="wrap">${noteFlags(r.notes)}</td></tr>`).join('');
+    // newest race first
+    const races = u.races.slice().reverse().map((r) => `<tr><td>${esc(shortLabel(r.session))} · R${r.rnd}</td><td>${r.distance ? `${fi(r.distance)} m` : '–'}</td><td>${posBadge(r.finish)}</td><td class="n">${r.popularity}</td><td>${esc(r.mood)}</td><td class="n">${fi(r.raw)}</td><td class="n">${fi(r.final)}</td><td class="n">${r.white}/${r.gold}/${r.unique}</td><td class="wrap">${noteFlags(r.notes)}</td></tr>`).join('');
     const sk = u.skills.map((s) => `<tr><td class="wrap">${esc(s.name || '?')}${s.acts ? '' : ' <span class="flag">never</span>'}</td><td class="n muted">${s.id}</td><td>${esc(s.kind)}</td><td class="n">L${s.level}</td><td class="n">${s.acts}/${u.n}</td><td class="n">${fi(s.points)}</td></tr>`).join('');
     const tag = (!u.current ? ' <span class="tag ex">no longer on the team</span>' : u.slot === 1 ? ' <span class="tag">first uma</span>' : '')
       + (u.current && u.n < E.RELIABLE_RACES ? ` <span class="tag ex">${u.n} ${plural(u.n, 'race', 'races')} · preliminary</span>` : '');
